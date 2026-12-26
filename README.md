@@ -4,7 +4,7 @@ Applicazione gratuita per prepararsi al riconoscimento delle specie e alle doman
 
 Si usa dal browser: [https://che-fungo.vercel.app](https://che-fungo.vercel.app).
 
-Se dopo il quiz ti viene voglia di andare a funghi, scrivimi pure. Al massimo ti accompagno. Al minimo ti ricordo di far vedere il cesto al micologo.
+Se dopo il quiz ti viene voglia di andare a funghi, ti ricordo di far vedere il cesto al micologo :)
 
 ## Cosa c’è dentro
 
@@ -27,8 +27,6 @@ Poi apri `http://127.0.0.1:8765/`.
 Le fotografie sono quelle della prova di riconoscimento. Su ogni foto resta il nome dell’autore: Marta Falasconi, Romano Montanari, Mauro Faraoni, Bruno Berta, Stefano Cavalli. Le foto sono pubblicate con il consenso degli autori.
 
 Le domande vengono dal test ufficiale della Regione Marche e sono pubblicate con il permesso ricevuto per questa applicazione didattica.
-
-Questo strumento serve a studiare. Non sostituisce il controllo del micologo.
 
 ## Licenza
 
