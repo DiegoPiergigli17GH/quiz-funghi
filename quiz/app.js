@@ -4,6 +4,7 @@
 
   const DOMANDE = window.DOMANDE || [];
   const AMBIGUE = window.AMBIGUE || [];
+  const DANIELE = window.DANIELE || { intro: "", glossario: [], gruppi: [], note: {}, extra: [], confronti: [], percorso: [] };
   const GRUPPI = [
     { id: "A", short: "Biologia", name: "Gruppo A, biologia ed ecologia" },
     { id: "B", short: "Morfologia", name: "Gruppo B, morfologia e specie fungine" },
@@ -72,6 +73,11 @@
   let livello = savedLevel === "studio" || savedLevel === "base" ? savedLevel : "esame";
   let allegatiScelti = readAllegati();
   let session = null;
+  const studioAllegatiKey = "funghi-studio-allegati";
+  let studioCerca = "";
+  let studioCercaFocus = false;
+  let studioAllegati = readStudioAllegati();
+  let studioVista = null;
   const app = document.getElementById("app");
 
   const modeCopy = {
@@ -192,6 +198,18 @@
     if (!saved) return known.slice();
     const chosen = saved.split(",").filter((id) => known.indexOf(id) >= 0);
     return chosen.length ? chosen : known.slice();
+  }
+
+  function readStudioAllegati() {
+    const saved = localStorage.getItem(studioAllegatiKey);
+    const known = ["2a", "2b", "2c"];
+    if (!saved) return known.slice();
+    const chosen = saved.split(",").filter((id) => known.indexOf(id) >= 0);
+    return chosen.length ? chosen : known.slice();
+  }
+
+  function saveStudioAllegati() {
+    localStorage.setItem(studioAllegatiKey, studioAllegati.join(","));
   }
 
   function pool() {
@@ -454,7 +472,7 @@
     app.innerHTML =
       '<header class="home-head">' +
       "<h1>Quiz funghi</h1>" +
-      '<div class="home-sub"><p>Riconoscimento dalle fotografie e domande di teoria.</p>' +
+      '<div class="home-sub"><p>Riconoscimento dalle fotografie, domande di teoria e appunti del corso.</p>' +
       '<button class="analytics-btn" type="button" id="open-analytics">Analytics</button></div>' +
       "</header>" +
       '<section class="sheet home-card" data-card="foto">' +
@@ -537,12 +555,22 @@
       goButton('data-theory="trenta"', String(thirty || 30), theoryExamReady() ? "massimo 3 errori" : theoryCount && theoryCount < 30 ? "tutte" : "domande", false, theoryCount > 0) +
       "</div>" +
       (domandeDeboli().length ? reviewButton("ripassa-teoria", "Ripassa le domande che sbagli più spesso") : "") +
-      "</section>";
+      "</section>" +
+      '<section class="sheet home-card" data-card="studio">' +
+      "<h2>Studia con Daniele</h2>" +
+      '<p class="card-lead">Appunti del corso, genere per genere, con le fotografie e le schede ufficiali.</p>' +
+      '<div class="starts studio-start">' +
+      goButton('id="open-studio"', "Apri", "gli appunti", true, true) +
+      "</div></section>";
     window.scrollTo(0, y);
     document.getElementById("allegato").addEventListener("change", (event) => {
       setAllegato(event.target.checked);
     });
     document.getElementById("open-analytics").addEventListener("click", renderAnalytics);
+    document.getElementById("open-studio").addEventListener("click", () => {
+      studioCerca = "";
+      renderStudioHome();
+    });
     const ripassa = document.getElementById("ripassa-deboli");
     if (ripassa) {
       ripassa.addEventListener("click", () => start("errori", specieDeboli().slice(0, 5).map((item) => item.id)));
@@ -1487,6 +1515,560 @@
     if (ripassaTeoria) {
       ripassaTeoria.addEventListener("click", () => startTheory("errori", domandeDeboli().slice(0, 5).map((item) => item.id)));
     }
+  }
+
+  function speciePerId(id) {
+    return SPECIES.find((item) => item.id === id) || null;
+  }
+
+  function extraPerId(id) {
+    return (DANIELE.extra || []).find((item) => item.id === id) || null;
+  }
+
+  function gruppoPerId(id) {
+    return (DANIELE.gruppi || []).find((item) => item.id === id) || null;
+  }
+
+  function confrontoPerId(id) {
+    return (DANIELE.confronti || []).find((item) => item.id === id) || null;
+  }
+
+  function notaDi(id) {
+    return (DANIELE.note && DANIELE.note[id]) || { testo: "", comuni: [], cerca: "", confronti: [] };
+  }
+
+  function gruppoDiSpecie(id) {
+    return (DANIELE.gruppi || []).find((item) => (item.ids || []).indexOf(id) >= 0) || null;
+  }
+
+  function etichettaEsame(species) {
+    if (!species) return "";
+    if (species.allegato === "2a") return "Allegato 2a · Velenoso";
+    if (species.allegato === "2b") return "Allegato 2b · Tossico";
+    return "Allegato 2c · Commestibile";
+  }
+
+  function nomiStudio(species) {
+    const nota = notaDi(species.id);
+    const gruppo = gruppoDiSpecie(species.id);
+    return [species.name]
+      .concat(species.common || [])
+      .concat(nota.comuni || [])
+      .concat([nota.cerca || "", gruppo ? gruppo.nome : ""]);
+  }
+
+  function studioCorrisponde(species, query) {
+    if (!query) return true;
+    return nomiStudio(species).some((name) => testoCorrisponde(name, query) || testoCerca(name).indexOf(query) >= 0);
+  }
+
+  function extraCorrisponde(item, query) {
+    if (!query) return true;
+    const bits = [item.nome].concat(item.comuni || []).concat([item.cerca || ""]);
+    return bits.some((name) => testoCorrisponde(name, query) || testoCerca(name).indexOf(query) >= 0);
+  }
+
+  function specieStudioVisibili() {
+    const query = testoCerca(studioCerca).trim();
+    return SPECIES.filter(
+      (item) => studioAllegati.indexOf(item.allegato) >= 0 && studioCorrisponde(item, query)
+    );
+  }
+
+  function extraStudioVisibili() {
+    const query = testoCerca(studioCerca).trim();
+    if (!query) return [];
+    return (DANIELE.extra || []).filter((item) => extraCorrisponde(item, query));
+  }
+
+  function gruppiStudioVisibili() {
+    const visibili = specieStudioVisibili();
+    const ids = visibili.map((item) => item.id);
+    return (DANIELE.gruppi || []).filter((gruppo) => (gruppo.ids || []).some((id) => ids.indexOf(id) >= 0));
+  }
+
+  function studioTop(kicker, title) {
+    return (
+      '<div class="top"><p>' +
+      esc(kicker) +
+      '</p><button class="linkish" type="button" id="studio-back">Indietro</button></div>' +
+      "<h1>" +
+      esc(title) +
+      "</h1>"
+    );
+  }
+
+  function rigaSpecie(species) {
+    const comuni = (species.common || []).concat(notaDi(species.id).comuni || []);
+    const unico = [];
+    comuni.forEach((name) => {
+      if (name && unico.indexOf(name) < 0) unico.push(name);
+    });
+    return (
+      '<button class="mode studio-item" type="button" data-studio-specie="' +
+      esc(species.id) +
+      '"><strong>' +
+      esc(species.name) +
+      "</strong><p class=\"mode-copy\">" +
+      esc(etichettaEsame(species)) +
+      (unico.length ? " · " + esc(unico.join(", ")) : "") +
+      "</p></button>"
+    );
+  }
+
+  function bindStudioBack(fn) {
+    const back = document.getElementById("studio-back");
+    if (back) back.addEventListener("click", fn);
+  }
+
+  function bindStudioSpecie() {
+    app.querySelectorAll("[data-studio-specie]").forEach((button) => {
+      button.addEventListener("click", () => renderStudioSpecie(button.dataset.studioSpecie));
+    });
+    app.querySelectorAll("[data-studio-extra]").forEach((button) => {
+      button.addEventListener("click", () => renderStudioExtra(button.dataset.studioExtra));
+    });
+    app.querySelectorAll("[data-studio-gruppo]").forEach((button) => {
+      button.addEventListener("click", () => renderStudioGruppo(button.dataset.studioGruppo));
+    });
+    app.querySelectorAll("[data-studio-confronto]").forEach((button) => {
+      button.addEventListener("click", () => renderStudioConfronto(button.dataset.studioConfronto));
+    });
+  }
+
+  function renderStudioHome() {
+    document.removeEventListener("keydown", onKey);
+    document.removeEventListener("keydown", onStudioKey);
+    studioVista = { tipo: "home" };
+    const y = window.scrollY;
+    const query = testoCerca(studioCerca).trim();
+    const visibili = specieStudioVisibili();
+    const extra = extraStudioVisibili();
+    const gruppi = gruppiStudioVisibili();
+    app.innerHTML =
+      '<section class="sheet">' +
+      studioTop("Studia con Daniele", "Appunti del corso") +
+      '<p class="lead">' +
+      esc(DANIELE.intro) +
+      "</p>" +
+      '<div class="fam-search">' +
+      '<input id="studio-cerca" type="search" autocomplete="off" placeholder="Cerca una specie, per esempio chiodino" value="' +
+      esc(studioCerca) +
+      '"></div>' +
+      '<p class="field-label">Allegati</p>' +
+      '<div class="chips">' +
+      chipBox("studio-allegato", "2a", "<b>2a</b> Velenosi", studioAllegati.indexOf("2a") >= 0) +
+      chipBox("studio-allegato", "2b", "<b>2b</b> Tossici", studioAllegati.indexOf("2b") >= 0) +
+      chipBox("studio-allegato", "2c", "<b>2c</b> Commestibili", studioAllegati.indexOf("2c") >= 0) +
+      "</div>" +
+      '<p class="field-note">' +
+      esc(
+        query
+          ? visibili.length || extra.length
+            ? visibili.length + extra.length + (visibili.length + extra.length === 1 ? " specie trovata." : " specie trovate.")
+            : "Nessuna specie con questo nome."
+          : visibili.length + " specie negli allegati scelti."
+      ) +
+      "</p>" +
+      (query
+        ? '<div class="modes studio-list">' +
+          visibili.map(rigaSpecie).join("") +
+          extra
+            .map(
+              (item) =>
+                '<button class="mode studio-item" type="button" data-studio-extra="' +
+                esc(item.id) +
+                '"><strong>' +
+                esc(item.nome) +
+                '</strong><p class="mode-copy">' +
+                esc(item.etichetta) +
+                "</p></button>"
+            )
+            .join("") +
+          "</div>"
+        : "<h2>Per chi comincia</h2>" +
+          '<div class="modes studio-list">' +
+          '<button class="mode" type="button" id="studio-velenosi"><strong>Prima i 12 velenosi</strong><p class="mode-copy">Allegato 2a. Sono le specie da riconoscere per prime.</p></button>' +
+          '<button class="mode" type="button" id="studio-somiglianze"><strong>Poi le somiglianze</strong><p class="mode-copy">Chiodino, porcino, ovolo, mazza di tamburo, moretta, finferlo, spugnola.</p></button>' +
+          '<button class="mode" type="button" id="studio-glossario"><strong>Parole degli appunti</strong><p class="mode-copy">Volva, anello, lamelle, pori, reticolo e le altre parole del corso.</p></button>' +
+          "</div>" +
+          "<h2>Somiglianze</h2>" +
+          '<div class="modes studio-list">' +
+          (DANIELE.confronti || [])
+            .map(
+              (item) =>
+                '<button class="mode" type="button" data-studio-confronto="' +
+                esc(item.id) +
+                '"><strong>' +
+                esc(item.titolo) +
+                '</strong><p class="mode-copy">' +
+                esc(item.testo) +
+                "</p></button>"
+            )
+            .join("") +
+          "</div>" +
+          "<h2>Generi</h2>" +
+          '<div class="modes studio-list">' +
+          gruppi
+            .map((gruppo) => {
+              const count = (gruppo.ids || []).filter((id) => visibili.some((item) => item.id === id)).length;
+              return (
+                '<button class="mode" type="button" data-studio-gruppo="' +
+                esc(gruppo.id) +
+                '"><strong>' +
+                esc(gruppo.nome) +
+                '</strong><p class="mode-copy">' +
+                esc(gruppo.regola) +
+                " " +
+                esc(count + (count === 1 ? " specie." : " specie.")) +
+                "</p></button>"
+              );
+            })
+            .join("") +
+          "</div>") +
+      "</section>";
+    window.scrollTo(0, y);
+    bindStudioBack(renderHome);
+    bindStudioSpecie();
+    const cerca = document.getElementById("studio-cerca");
+    cerca.addEventListener("input", () => {
+      studioCerca = cerca.value;
+      studioCercaFocus = true;
+      renderStudioHome();
+    });
+    if (studioCercaFocus) {
+      cerca.focus();
+      const end = cerca.value.length;
+      cerca.setSelectionRange(end, end);
+      studioCercaFocus = false;
+    }
+    app.querySelectorAll('input[name="studio-allegato"]').forEach((input) => {
+      input.addEventListener("change", () => {
+        toggleList(studioAllegati, input.value, input.checked);
+        studioAllegati.sort();
+        if (!studioAllegati.length) studioAllegati = ["2a", "2b", "2c"];
+        saveStudioAllegati();
+        renderStudioHome();
+      });
+    });
+    const velenosi = document.getElementById("studio-velenosi");
+    if (velenosi) velenosi.addEventListener("click", renderStudioVelenosi);
+    const somiglianze = document.getElementById("studio-somiglianze");
+    if (somiglianze) somiglianze.addEventListener("click", renderStudioSomiglianze);
+    const glossario = document.getElementById("studio-glossario");
+    if (glossario) glossario.addEventListener("click", renderStudioGlossario);
+  }
+
+  function renderStudioVelenosi() {
+    studioVista = { tipo: "velenosi" };
+    const ids = ((DANIELE.percorso || []).find((item) => item.id === "velenosi") || {}).ids || [];
+    app.innerHTML =
+      '<section class="sheet">' +
+      studioTop("Per chi comincia", "I 12 velenosi") +
+      '<p class="lead">Allegato 2a. L’etichetta viene dalla scheda ufficiale.</p>' +
+      '<div class="modes studio-list">' +
+      ids
+        .map((id) => speciePerId(id))
+        .filter(Boolean)
+        .map(rigaSpecie)
+        .join("") +
+      "</div></section>";
+    bindStudioBack(renderStudioHome);
+    bindStudioSpecie();
+    window.scrollTo(0, 0);
+  }
+
+  function renderStudioSomiglianze() {
+    studioVista = { tipo: "somiglianze" };
+    const ids = ((DANIELE.percorso || []).find((item) => item.id === "somiglianze") || {}).confronti || [];
+    app.innerHTML =
+      '<section class="sheet">' +
+      studioTop("Per chi comincia", "Le somiglianze") +
+      '<p class="lead">Ogni pagina mette vicine le fotografie e le differenze da ricordare.</p>' +
+      '<div class="modes studio-list">' +
+      ids
+        .map((id) => confrontoPerId(id))
+        .filter(Boolean)
+        .map(
+          (item) =>
+            '<button class="mode" type="button" data-studio-confronto="' +
+            esc(item.id) +
+            '"><strong>' +
+            esc(item.titolo) +
+            '</strong><p class="mode-copy">' +
+            esc(item.testo) +
+            "</p></button>"
+        )
+        .join("") +
+      "</div></section>";
+    bindStudioBack(renderStudioHome);
+    bindStudioSpecie();
+    window.scrollTo(0, 0);
+  }
+
+  function renderStudioGlossario() {
+    studioVista = { tipo: "glossario" };
+    app.innerHTML =
+      '<section class="sheet">' +
+      studioTop("Studia con Daniele", "Parole degli appunti") +
+      '<ul class="traits">' +
+      (DANIELE.glossario || [])
+        .map((item) => "<li><b>" + esc(item.term) + ".</b> " + esc(item.def) + "</li>")
+        .join("") +
+      "</ul></section>";
+    bindStudioBack(renderStudioHome);
+    window.scrollTo(0, 0);
+  }
+
+  function renderStudioGruppo(id) {
+    const gruppo = gruppoPerId(id);
+    if (!gruppo) return renderStudioHome();
+    studioVista = { tipo: "gruppo", id: id };
+    const visibili = specieStudioVisibili();
+    const specie = (gruppo.ids || [])
+      .map((sid) => speciePerId(sid))
+      .filter((item) => item && visibili.some((row) => row.id === item.id));
+    const ordine = specie.slice().sort((a, b) => a.allegato.localeCompare(b.allegato) || a.name.localeCompare(b.name));
+    app.innerHTML =
+      '<section class="sheet">' +
+      studioTop("Genere", gruppo.nome) +
+      "<p>" +
+      esc(gruppo.regola) +
+      "</p>" +
+      (gruppo.avviso ? '<p class="avviso">' + esc(gruppo.avviso) + "</p>" : "") +
+      '<div class="modes studio-list">' +
+      ordine.map(rigaSpecie).join("") +
+      "</div></section>";
+    bindStudioBack(renderStudioHome);
+    bindStudioSpecie();
+    window.scrollTo(0, 0);
+  }
+
+  function fotoStudioHtml() {
+    return (
+      '<div class="frame" id="frame">' +
+      '<button class="nav prev" type="button" aria-label="Foto precedente">‹</button>' +
+      '<img class="photo" alt="" draggable="false">' +
+      '<button class="nav next" type="button" aria-label="Foto successiva">›</button>' +
+      "</div>" +
+      '<div class="film"><div class="dots" id="dots"></div><p class="count" id="count"></p></div>'
+    );
+  }
+
+  function mostraFotoStudio() {
+    if (!studioVista || !studioVista.species) return;
+    const photos = studioVista.species.photos || [];
+    const photo = studioVista.photo || 0;
+    const image = app.querySelector(".photo");
+    if (!image || !photos.length) return;
+    image.src = photos[photo];
+    image.alt = "Fotografia " + (photo + 1) + " di " + photos.length + ", " + studioVista.species.name;
+    const count = document.getElementById("count");
+    if (count) count.textContent = photo + 1 + " di " + photos.length;
+    const dots = document.getElementById("dots");
+    if (dots) {
+      dots.innerHTML =
+        photos.length > 1 && photos.length <= 12
+          ? photos.map((_, index) => '<i class="' + (index === photo ? "on" : "") + '"></i>').join("")
+          : "";
+    }
+    const prev = app.querySelector(".prev");
+    const next = app.querySelector(".next");
+    if (prev) prev.disabled = photo === 0;
+    if (next) next.disabled = photo >= photos.length - 1;
+  }
+
+  function muoviFotoStudio(delta) {
+    if (!studioVista || !studioVista.species) return;
+    const next = (studioVista.photo || 0) + delta;
+    if (next < 0 || next >= studioVista.species.photos.length) return;
+    studioVista.photo = next;
+    mostraFotoStudio();
+  }
+
+  function onStudioKey(event) {
+    if (!studioVista || studioVista.tipo !== "specie") return;
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      muoviFotoStudio(1);
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      muoviFotoStudio(-1);
+    }
+  }
+
+  function bindFotoStudio() {
+    document.removeEventListener("keydown", onKey);
+    document.removeEventListener("keydown", onStudioKey);
+    const frame = document.getElementById("frame");
+    if (!frame) return;
+    let startX = null;
+    let pointerId = null;
+    frame.addEventListener("pointerdown", (event) => {
+      if (event.target.closest("button")) return;
+      startX = event.clientX;
+      pointerId = event.pointerId;
+    });
+    frame.addEventListener("pointerup", (event) => {
+      if (startX == null || event.pointerId !== pointerId) return;
+      const dx = event.clientX - startX;
+      startX = null;
+      if (dx <= -48) muoviFotoStudio(1);
+      else if (dx >= 48) muoviFotoStudio(-1);
+    });
+    frame.addEventListener("pointercancel", () => {
+      startX = null;
+    });
+    app.querySelector(".prev").addEventListener("click", () => muoviFotoStudio(-1));
+    app.querySelector(".next").addEventListener("click", () => muoviFotoStudio(1));
+    document.addEventListener("keydown", onStudioKey);
+    mostraFotoStudio();
+  }
+
+  function confrontiDellaSpecie(id) {
+    return (DANIELE.confronti || []).filter((item) => (item.ids || []).indexOf(id) >= 0);
+  }
+
+  function renderStudioSpecie(id) {
+    const species = speciePerId(id);
+    if (!species) return renderStudioHome();
+    const nota = notaDi(id);
+    const gruppo = gruppoDiSpecie(id);
+    studioVista = { tipo: "specie", id: id, species: species, photo: 0, from: gruppo ? gruppo.id : "" };
+    const comuni = (species.common || []).concat(nota.comuni || []);
+    const unico = [];
+    comuni.forEach((name) => {
+      if (name && unico.indexOf(name) < 0) unico.push(name);
+    });
+    app.innerHTML =
+      '<section class="sheet">' +
+      studioTop(gruppo ? gruppo.nome : "Specie", species.name) +
+      '<p class="badge" data-allegato="' +
+      esc(species.allegato) +
+      '">' +
+      esc(etichettaEsame(species)) +
+      "</p>" +
+      (unico.length ? '<p class="common">' + esc(unico.join(", ")) + "</p>" : "") +
+      (species.photos && species.photos.length ? fotoStudioHtml() : "") +
+      "<h2>Scheda ufficiale</h2>" +
+      '<ul class="traits">' +
+      (species.traits || []).map((trait) => "<li>" + esc(trait) + "</li>").join("") +
+      "</ul>" +
+      "<h2>Appunto di Daniele</h2>" +
+      "<p>" +
+      esc(nota.testo || "Per questa specie l’appunto non ha una riga propria.") +
+      "</p>" +
+      ((nota.confronti || []).length
+        ? "<h2>Appunto e scheda</h2>" +
+          (nota.confronti || [])
+            .map(
+              (item) =>
+                '<div class="conflitto"><p><b>Appunto.</b> ' +
+                esc(item.appunto) +
+                "</p><p><b>Scheda ufficiale.</b> " +
+                esc(item.scheda) +
+                "</p></div>"
+            )
+            .join("")
+        : "") +
+      (confrontiDellaSpecie(id).length
+        ? "<h2>Somiglianze</h2><div class=\"modes studio-list\">" +
+          confrontiDellaSpecie(id)
+            .map(
+              (item) =>
+                '<button class="mode" type="button" data-studio-confronto="' +
+                esc(item.id) +
+                '"><strong>' +
+                esc(item.titolo) +
+                '</strong><p class="mode-copy">' +
+                esc(item.testo) +
+                "</p></button>"
+            )
+            .join("") +
+          "</div>"
+        : "") +
+      "</section>";
+    bindStudioBack(() => {
+      if (studioCerca.trim()) renderStudioHome();
+      else if (gruppo) renderStudioGruppo(gruppo.id);
+      else renderStudioHome();
+    });
+    bindStudioSpecie();
+    bindFotoStudio();
+    window.scrollTo(0, 0);
+  }
+
+  function renderStudioExtra(id) {
+    const item = extraPerId(id);
+    if (!item) return renderStudioHome();
+    studioVista = { tipo: "extra", id: id };
+    app.innerHTML =
+      '<section class="sheet">' +
+      studioTop("Fuori esame", item.nome) +
+      '<p class="badge">' +
+      esc(item.etichetta) +
+      "</p>" +
+      "<p>" +
+      esc(item.testo) +
+      "</p>" +
+      (id === "tylopilus"
+        ? '<div class="modes studio-list"><button class="mode" type="button" data-studio-confronto="porcini"><strong>Porcini e boleti simili</strong><p class="mode-copy">Apri il confronto con i porcini.</p></button></div>'
+        : '<div class="modes studio-list"><button class="mode" type="button" data-studio-gruppo="Xerocomus"><strong>Xerocomus</strong><p class="mode-copy">Apri il genere degli appunti.</p></button></div>') +
+      "</section>";
+    bindStudioBack(renderStudioHome);
+    bindStudioSpecie();
+    window.scrollTo(0, 0);
+  }
+
+  function miniFoto(species) {
+    const src = species.photos && species.photos[0] ? species.photos[0] : "";
+    return (
+      '<button class="confronto-card" type="button" data-studio-specie="' +
+      esc(species.id) +
+      '">' +
+      (src ? '<img src="' + esc(src) + '" alt="">' : "") +
+      "<strong>" +
+      esc(species.name) +
+      "</strong><span>" +
+      esc(etichettaEsame(species)) +
+      "</span></button>"
+    );
+  }
+
+  function renderStudioConfronto(id) {
+    const item = confrontoPerId(id);
+    if (!item) return renderStudioHome();
+    studioVista = { tipo: "confronto", id: id };
+    const specie = (item.ids || []).map((sid) => speciePerId(sid)).filter(Boolean);
+    const extra = (item.extra || []).map((eid) => extraPerId(eid)).filter(Boolean);
+    app.innerHTML =
+      '<section class="sheet">' +
+      studioTop("Somiglianze", item.titolo) +
+      "<p>" +
+      esc(item.testo) +
+      "</p>" +
+      '<div class="confronto-grid">' +
+      specie.map(miniFoto).join("") +
+      extra
+        .map(
+          (row) =>
+            '<button class="confronto-card" type="button" data-studio-extra="' +
+            esc(row.id) +
+            '"><strong>' +
+            esc(row.nome) +
+            "</strong><span>" +
+            esc(row.etichetta) +
+            "</span></button>"
+        )
+        .join("") +
+      "</div>" +
+      "<h2>Differenze</h2>" +
+      '<ul class="traits">' +
+      (item.differenze || []).map((line) => "<li>" + esc(line) + "</li>").join("") +
+      "</ul></section>";
+    bindStudioBack(renderStudioHome);
+    bindStudioSpecie();
+    window.scrollTo(0, 0);
   }
 
   renderHome();

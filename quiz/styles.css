@@ -192,6 +192,9 @@ button:disabled { cursor: default; opacity: 0.55; }
 .home-card h2 { margin: 0; font-size: 1.45rem; }
 .home-card[data-card="foto"] { border-top: 4px solid var(--green); }
 .home-card[data-card="teoria"] { border-top: 4px solid #8d6232; }
+.home-card[data-card="studio"] { border-top: 4px solid #3d5c4a; }
+.home-card[data-card="studio"] .starts,
+.studio-start { grid-template-columns: 1fr; }
 .card-lead { margin: 2px 0 0; color: var(--muted); }
 
 .field-label {
@@ -311,6 +314,66 @@ button:disabled { cursor: default; opacity: 0.55; }
 .fam-pick { margin-top: 0; }
 .fam-pick:disabled { opacity: 0.45; }
 
+.studio-list { margin-top: 12px; }
+.studio-item { margin: 0; }
+
+.avviso, .conflitto {
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f6ecd4;
+  color: #5c4314;
+}
+
+.conflitto {
+  background: #fffdf8;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.conflitto p { margin: 0; }
+.conflitto p + p { margin-top: 8px; }
+
+.confronto-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.confronto-card {
+  display: grid;
+  gap: 6px;
+  text-align: left;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fffdf8;
+}
+
+.confronto-card img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: var(--well);
+}
+
+.confronto-card strong {
+  font-family: "Iowan Old Style", Palatino, Georgia, serif;
+  font-size: 1.02rem;
+  font-weight: 600;
+}
+
+.confronto-card span {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+@media (max-width: 560px) {
+  .confronto-grid { grid-template-columns: 1fr; }
+}
+
 .starts {
   display: grid;
   grid-template-columns: 1.15fr 1fr 1fr;
@@ -402,6 +465,7 @@ button:disabled { cursor: default; opacity: 0.55; }
 .badge[data-allegato="2a"] { background: #f6e1dc; color: #7c2a24; }
 .badge[data-allegato="2b"] { background: #f6ecd4; color: #7a5312; }
 .badge[data-allegato="2c"] { background: #e3f0e2; color: #1d5c32; }
+.badge:not([data-allegato]) { background: #ece4d6; color: #5c5146; }
 
 .frame {
   position: relative;
