@@ -104,7 +104,7 @@ window.DANILO = {
       id: "Russula",
       nome: "Russula",
       regola:
-        "Funghi leucosporei, carne cassante, cioè fragile come un gessetto, simbionti. Nell’appunto: se la lamella sulla lingua è dolce, il fungo è detto commestibile sempre previa cottura; se la lamella sulla lingua è piccante, acre, il fungo è detto tossico.",
+        "Funghi leucosporei, carne cassante, cioè fragile come un gessetto, simbionti. Se la lamella sulla lingua è dolce, il fungo è detto commestibile sempre previa cottura; se la lamella sulla lingua è piccante, acre, il fungo è detto tossico.",
       avviso:
         "Questa regola di assaggio non basta per riconoscere una Russula. Nell’esame contano le specie e le schede ufficiali. Russula luteotacta e Russula torulosa sono allegato 2b, tossici.",
       ids: ["s31", "s32", "s73", "s74", "s75", "s76", "s77", "s78"],
@@ -113,7 +113,7 @@ window.DANILO = {
       id: "Lactarius",
       nome: "Lactarius",
       regola:
-        "Emettono lattice tra gambo e lamelle, carne sempre cassante. Nell’appunto: si mangiano solo quelli a lattice rosso o arancione, detti sanguinelli; gli altri non si mangiano.",
+        "Emettono lattice tra gambo e lamelle, carne sempre cassante. Si mangiano solo quelli a lattice rosso o arancione, detti sanguinelli; gli altri non si mangiano.",
       avviso:
         "Nell’esame i Lactarius commestibili dell’allegato 2c sono Lactarius deliciosus e Lactarius sanguifluus. Lactarius piperatus è allegato 2b, tossico. La regola del lattice non sostituisce la scheda.",
       ids: ["s23", "s61", "s62"],
@@ -121,7 +121,7 @@ window.DANILO = {
     {
       id: "Mycena",
       nome: "Mycena",
-      regola: "Cappello da convesso a conico, saprofiti, lignicoli o terricoli. Nell’appunto: nessuno è commestibile, funghi da studio.",
+      regola: "Cappello da convesso a conico, saprofiti, lignicoli o terricoli. Nessuno è commestibile, funghi da studio.",
       ids: ["s25"],
     },
     {
@@ -133,7 +133,7 @@ window.DANILO = {
     {
       id: "Paxillus",
       nome: "Paxillus",
-      regola: "Nell’appunto: saprofiti, elevata attività di decomposizione dei tronchi.",
+      regola: "Saprofiti, elevata attività di decomposizione dei tronchi.",
       ids: ["s27"],
     },
     {
@@ -164,7 +164,7 @@ window.DANILO = {
     {
       id: "Rubroboletus",
       nome: "Rubroboletus",
-      regola: "Boleti a pori rossi. Nell’esame Rubroboletus lupinus e Rubroboletus satanas sono allegato 2b, tossici. Nell’appunto erano sotto il genere Boletus.",
+      regola: "Boleti a pori rossi. Rubroboletus lupinus e Rubroboletus satanas sono allegato 2b, tossici.",
       ids: ["s29", "s30"],
     },
     {
@@ -176,20 +176,20 @@ window.DANILO = {
     {
       id: "Auricularia",
       nome: "Auricularia",
-      regola: "Fungo a coppa, a orecchio, gelatinoso. Nell’appunto stava sotto Armillaria; qui sta da solo. Nell’esame è Auricularia auricola-judae, allegato 2c.",
+      regola: "Fungo a coppa, a orecchio, gelatinoso. Auricularia auricola-judae è allegato 2c.",
       ids: ["s42"],
     },
     {
       id: "Calocybe",
       nome: "Calocybe",
-      regola: "Nell’appunto: simbionte di specie erbacee e piante spinose. Fungo a lamelle.",
+      regola: "Simbionte di specie erbacee e piante spinose. Fungo a lamelle.",
       ids: ["s48"],
     },
     {
       id: "Cantharellus",
       nome: "Finferli",
       regola:
-        "Nell’appunto: tutti commestibili, ottimi, simbionti, hanno pseudolamelle, o pliche, o pieghe della carne, odore gradevole, fruttato, cappello irregolare, lobato, frastagliato.",
+        "Tutti commestibili, ottimi, simbionti, hanno pseudolamelle, o pliche, o pieghe della carne, odore gradevole, fruttato, cappello irregolare, lobato, frastagliato.",
       avviso: "Nell’esame le specie dell’allegato 2c sono Cantharellus cibarius e Cantharellus lutescens. Il sosia a lamelle da non confondere è Omphalotus olearius.",
       ids: ["s49", "s50"],
     },
@@ -215,7 +215,7 @@ window.DANILO = {
       id: "Hydnum",
       nome: "Steccherini",
       regola:
-        "Imenoforo costituito da aculei, da aghetti, che vanno tolti prima della cottura. Nell’appunto: funghi saprofiti, crescono in gruppi numerosi, carne molto fragile, cassante.",
+        "Imenoforo costituito da aculei, da aghetti, che vanno tolti prima della cottura. Funghi saprofiti, crescono in gruppi numerosi, carne molto fragile, cassante.",
       ids: ["s55", "s56", "s57"],
     },
     {
@@ -228,7 +228,7 @@ window.DANILO = {
       id: "Leccinum",
       nome: "Porcinelli",
       regola:
-        "Famiglia delle Boletacee. Nell’appunto: tutti commestibili. Leccinum a pori bianchi, Leccinellum a pori gialli. Tubuli molto allungati, squamette lungo il gambo che tendono a diventare nerastre; se tagliati virano al nerastro; dopo cottura diventano nerastri; poco saporiti; gambo legnoso da scartare.",
+        "Famiglia delle Boletacee. Tutti commestibili. Leccinum a pori bianchi, Leccinellum a pori gialli. Tubuli molto allungati, squamette lungo il gambo che tendono a diventare nerastre; se tagliati virano al nerastro; dopo cottura diventano nerastri; poco saporiti; gambo legnoso da scartare.",
       avviso: "Nell’esame le specie dell’allegato 2c sono quelle delle schede ufficiali. La frase «tutti commestibili» non sostituisce il riconoscimento della specie.",
       ids: ["s63", "s64", "s65", "s66"],
     },
@@ -236,7 +236,7 @@ window.DANILO = {
       id: "Macrolepiota",
       nome: "Macrolepiota",
       regola:
-        "Famiglia delle Lepiotacee. Si chiama così non perché sono grandi, ma perché al microscopio hanno le spore grandi. Hanno tutte un bulbo alla base e un anello membranoso, non effimero. Nell’appunto: quelle tossiche hanno sempre gambo liscio e carne che arrossa; se manca una delle due caratteristiche allora è commestibile.",
+        "Famiglia delle Lepiotacee. Si chiama così non perché sono grandi, ma perché al microscopio hanno le spore grandi. Hanno tutte un bulbo alla base e un anello membranoso, non effimero. Quelle tossiche hanno sempre gambo liscio e carne che arrossa; se manca una delle due caratteristiche allora è commestibile.",
       avviso:
         "Questa regola non basta per decidere in bosco. Le Lepiota piccole possono essere mortali anche quando l’anello è caduto. Per l’esame valgono le schede di Macrolepiota e di Lepiota.",
       ids: ["s67", "s68"],
@@ -251,7 +251,7 @@ window.DANILO = {
       id: "Morchella",
       nome: "Spugnole",
       regola:
-        "Cappello (mitra) costituito da cavità alveolari, dette spugnole. Nell’appunto: ottimi funghi commestibili purché cotti a lungo; odore spermatico da crudo; una volta cotto odore fungino intenso. Nell’appunto Morchella esculenta è detta simbionte. Amano luoghi umidi. Nascono a primavera, dopo piogge abbondanti. Se poco cotte sono tossiche.",
+        "Cappello (mitra) costituito da cavità alveolari, dette spugnole. Ottimi funghi commestibili purché cotti a lungo; odore spermatico da crudo; una volta cotto odore fungino intenso. Morchella esculenta è detta simbionte. Amano luoghi umidi. Nascono a primavera, dopo piogge abbondanti. Se poco cotte sono tossiche.",
       ids: ["s70", "s71"],
     },
     {
@@ -264,14 +264,14 @@ window.DANILO = {
       id: "Suillus",
       nome: "Suillus",
       regola:
-        "Detti pinaroli. Nell’appunto: tutti commestibili, famiglia delle Boletacee, simbionti del pino, con o senza anello, granulazioni sul gambo, cuticola da separare dal cappello. Vanno raccolti solo se molto freschi, possibilmente con gocce di lattice sul gambo, scese dall’imenoforo. Cappello vischioso.",
-      avviso: "Nell’esame Suillus granulatus e Suillus luteus sono allegato 2c. Suillus granulatus: nell’appunto la cuticola va tolta perché provoca diarrea.",
+        "Detti pinaroli. Tutti commestibili, famiglia delle Boletacee, simbionti del pino, con o senza anello, granulazioni sul gambo, cuticola da separare dal cappello. Vanno raccolti solo se molto freschi, possibilmente con gocce di lattice sul gambo, scese dall’imenoforo. Cappello vischioso.",
+      avviso: "Suillus granulatus e Suillus luteus sono allegato 2c. Per Suillus granulatus la cuticola va tolta perché provoca diarrea.",
       ids: ["s79", "s80"],
     },
     {
       id: "Xerocomus",
       nome: "Xerocomus",
-      regola: "Famiglia delle Boletacee. Nell’appunto: tutti commestibili. Cuticola secca, asciutta. Costolature sul gambo.",
+      regola: "Famiglia delle Boletacee. Tutti commestibili. Cuticola secca, asciutta. Costolature sul gambo.",
       avviso: "Nell’esame Xerocomus subtomentosus è allegato 2c. Imleria badia è citata come specie vicina, fuori dalle 83 specie della prova.",
       ids: ["s83"],
     },
@@ -287,9 +287,7 @@ window.DANILO = {
       testo:
         "Velenoso mortale. Grande. Colore bianco, fibrille sul cappello, con volva e anello, inodore. Si trova in autunno. Dopo qualche giorno odora di putrescina, di cadaverina.",
       cerca: "amanita phalloides alba bianca",
-      confronti: [
-        { appunto: "Inodore.", scheda: "Odore non significativo; a maturità la specie tipo odora di putrescina." },
-      ],
+      chiarimenti: ["Nella scheda ufficiale l’odore è non significativo; a maturità la specie tipo odora di putrescina."],
     },
     s03: {
       testo: "Velenoso mortale. Piccola, bianca, simbionte con querce. Nasce a primavera.",
@@ -298,28 +296,19 @@ window.DANILO = {
     s04: {
       testo: "Velenoso mortale. Nasce in ambiente alpino, gambo completamente squamettato e fioccoso, lungo perché deve uscire dal muschio. Bianca, simbionte di abete rosso.",
       cerca: "amanita virosa bianca alpino abete",
-      confronti: [{ appunto: "Simbionte di abete rosso, ambiente alpino.", scheda: "Cresce in autunno su peccete alpine in presenza di sfagni." }],
+      chiarimenti: ["Nella scheda ufficiale cresce in autunno su peccete alpine in presenza di sfagni."],
     },
     s05: {
       testo: "Simbionte di castagno e faggio, cuticola rosso mattone, mai viscida, lamelle dello stesso colore del cappello, odore rafanoide, presente nelle Marche in maniera diffusa.",
       cerca: "cortinarius orellanus marche",
-      confronti: [
-        { appunto: "Specie mortale; l’appunto non nomina i reni.", scheda: "Insufficienza renale acuta (sindrome orellanica). Allegato 2a, velenoso." },
-      ],
     },
     s06: {
       testo: "Detto anche Cortinarius rubellus. Nasce in ambiente alpino, umbone acuto sul cappello, simile a Cortinarius orellanus.",
       cerca: "cortinarius speciosissimus rubellus alpino",
-      confronti: [
-        { appunto: "Specie mortale; l’appunto non nomina i reni.", scheda: "Insufficienza renale acuta (sindrome orellanica). Allegato 2a, velenoso. Nasce sotto conifere, pecceta alpina." },
-      ],
     },
     s07: {
       testo: "Cappello color miele, molto piccolo, comunissimo, su ceppaie di pino, tracce di anello sul gambo, margine del cappello screziato.",
       cerca: "galerina marginata chiodino legno",
-      confronti: [
-        { appunto: "L’appunto non scrive che è velenoso.", scheda: "Allegato 2a, velenoso. Insufficienza epatica (sindrome falloidea)." },
-      ],
     },
     s08: {
       testo: "Vive in ambiente alpino, pesante, cavo all’interno, detta falsa spugnola, velenoso mortale.",
@@ -327,14 +316,14 @@ window.DANILO = {
       cerca: "gyromitra esculenta falsa spugnola cervello",
     },
     s09: {
-      testo: "Molto comune, gambo e cappello totalmente squamettati, ha un anello effimero, cresce d’autunno anche nei parchi delle scuole. Nell’appunto è detta simbionte.",
+      testo: "Molto comune, gambo e cappello totalmente squamettati, ha un anello effimero, cresce d’autunno anche nei parchi delle scuole. Simbionte.",
       cerca: "lepiota brunneoincarnata parchi",
-      confronti: [{ appunto: "Simbionte.", scheda: "Nasce in parchi e giardini durante il periodo autunnale. Allegato 2a, velenoso." }],
+      chiarimenti: ["Nella scheda ufficiale nasce in parchi e giardini in autunno."],
     },
     s10: {
-      testo: "Simile a Lepiota brunneoincarnata, anche questa vive in ambiente antropizzato. Nell’appunto è detta simbionte.",
+      testo: "Simile a Lepiota brunneoincarnata, anche questa vive in ambiente antropizzato. Simbionte.",
       cerca: "lepiota helveola",
-      confronti: [{ appunto: "Simbionte.", scheda: "Nasce in ambiente ruderale: prati, giardini e margini dei boschi. Allegato 2a, velenoso." }],
+      chiarimenti: ["Nella scheda ufficiale nasce in prati, giardini e ai margini dei boschi."],
     },
     s11: {
       testo: "Squame sul cappello colore rosa incarnato, molto comune, piccolo, odore fruttato-acidulo.",
@@ -362,9 +351,9 @@ window.DANILO = {
       cerca: "amanita pantherina marche",
     },
     s17: {
-      testo: "Piccolo, bianco, gambo sottile, comunissimo, tossico, sindrome muscarinica (salivazione, sudorazione, disidratazione). Nell’appunto è detto simbionte. Odore farinaceo, senza volva, senza anello, consistenza elastica.",
+      testo: "Piccolo, bianco, gambo sottile, comunissimo, tossico, sindrome muscarinica (salivazione, sudorazione, disidratazione). Simbionte. Odore farinaceo, senza volva, senza anello, consistenza elastica.",
       cerca: "clitocybe dealbata prati",
-      confronti: [{ appunto: "Simbionte.", scheda: "Zone erbose e boschi di latifoglie e conifere. Allegato 2b, tossico." }],
+      chiarimenti: ["Nella scheda ufficiale cresce in zone erbose e nei boschi di latifoglie e conifere."],
     },
     s18: {
       testo: "Molto tossico, detto anche Entoloma lividum, sindrome para-falloidea, spesso scambiato per i grigiotti. Fare attenzione. Gambo obeso tipo porcino, carne fibrosa, odore gradevolissimo di farina, lamelle dapprima gialle, poi rosa, cappello con fibrille.",
@@ -379,7 +368,7 @@ window.DANILO = {
       testo: "Non ha le escrescenze sul cappello tipiche del chiodino, colore miele, tossico a sindrome gastroenterica, cappello viscido, lamelle grigiastre.",
       comuni: ["falso chiodino"],
       cerca: "hypholoma fasciculare falso chiodino",
-      confronti: [{ appunto: "Colore miele, lamelle grigiastre.", scheda: "Color giallo zolfo; lamelle gialle prima e poi olivastro-grigiastre; sapore amaro." }],
+      chiarimenti: ["Nella scheda ufficiale il colore è giallo zolfo, le lamelle passano dal giallo all’olivastro-grigiastro, il sapore è amaro."],
     },
     s21: {
       testo: "Cappello rosso mattone, rosso laterizio, cuticola rossastra. Falso chiodino.",
@@ -402,7 +391,7 @@ window.DANILO = {
     s25: {
       testo: "Nasce sotto latifoglie, faggi, odore di ravanello, molto fragile, molto comune, allucinogeno, gambo più o meno lungo a seconda dell’habitat, cappello chiaro/biancastro, gambo violaceo.",
       cerca: "mycena pura ravanello",
-      confronti: [{ appunto: "Cappello chiaro/biancastro, gambo violaceo.", scheda: "Cappello bianco violaceo; gambo e lamelle concolori al cappello." }],
+      chiarimenti: ["Nella scheda ufficiale il cappello è bianco violaceo, con gambo e lamelle dello stesso colore."],
     },
     s26: {
       testo: "Cappello imbutiforme, giallo/rossastro, crescita cespitosa su legno, lamelle decorrenti sul gambo, comunissimo, detto fungo dell’olivo, detto anche Clitocybe olearia, lamelle gialle.",
@@ -412,7 +401,7 @@ window.DANILO = {
     s27: {
       testo: "Sindrome paxillica (anemia emolitica in caso di allergia), può manifestarsi anche dopo 20 anni dal primo consumo. Lamelle molto fitte che si macchiano di bruno al tocco. Giallastro/aranciato.",
       cerca: "paxillus involutus",
-      confronti: [{ appunto: "Saprofita.", scheda: "Fungo simbionte." }],
+      chiarimenti: ["Nella scheda ufficiale è un fungo simbionte."],
     },
     s28: {
       testo: "Tronco biancastro, rami rosati, punte gialle, grande. Detta Ramaria dei 3 colori. Sindrome gastroenterica.",
@@ -435,7 +424,7 @@ window.DANILO = {
     s32: {
       testo: "Colore viola, lamelle gialle, gambo con colore simile al cappello.",
       cerca: "russula torulosa viola",
-      confronti: [{ appunto: "Lamelle gialle.", scheda: "Lamelle color crema; sapore acre; odore fruttato di mela; pineta." }],
+      chiarimenti: ["Nella scheda ufficiale le lamelle sono color crema, il sapore è acre, l’odore è di mela, l’habitat è la pineta."],
     },
     s33: {
       testo: "Cappello e gambo squamettato che fanno apparire il fungo come se fosse sporco, moretta tossica, colore grigio più o meno scuro.",
@@ -453,8 +442,8 @@ window.DANILO = {
     },
     s36: {
       testo: "Molto buono, odore di anice, cuticola bianca, anello a doppio strato a forma di ruota dentata, lamelle rosa che virano al viola, se toccato diventa giallo in superficie.",
-      cerca: "agaricus arvensis anice prataiolo",
-      confronti: [{ appunto: "Nome comune non indicato in questa riga.", scheda: "Nella scheda ufficiale Agaricus arvensis è detto turrino." }],
+      comuni: ["turrino"],
+      cerca: "agaricus arvensis anice prataiolo turrino",
     },
     s37: {
       testo: "Molto carnoso e pesante, odore fungino, ottimo, nasce anche in posti apparentemente non idonei, è in grado di spaccare anche l’asfalto, lamelle rosacee, carne che tagliata diventa rossa.",
@@ -466,13 +455,13 @@ window.DANILO = {
       cerca: "agaricus campestris prataiolo",
     },
     s39: {
-      testo: "Molto buono, gambo con squame come la pelle di un coccodrillo, detto anche urinascens perché quando è vecchio puzza di urina, odore di mandorle amare, cuticola fotosensibile come tutti gli Agaricus, quindi col bel tempo e il sole può virare sul beige, il cappello può raggiungere anche i 50 cm di diametro. Nell’appunto il nome comune è turino.",
+      testo: "Molto buono, gambo con squame come la pelle di un coccodrillo, detto anche urinascens perché quando è vecchio puzza di urina, odore di mandorle amare, cuticola fotosensibile come tutti gli Agaricus, quindi col bel tempo e il sole può virare sul beige, il cappello può raggiungere anche i 50 cm di diametro. Nome comune: turino.",
       comuni: ["turino", "urinascens"],
       cerca: "agaricus crocodilinus urinascens turino turrino",
-      confronti: [{ appunto: "Nome comune: turino.", scheda: "Nella scheda ufficiale Agaricus crocodilinus e Agaricus arvensis sono detti turrino." }],
+      chiarimenti: ["Nella scheda ufficiale il nome comune è turrino."],
     },
     s40: {
-      testo: "Detto ovolo buono. Ottimo, vietato raccoglierlo allo stadio di ovolo chiuso, simbionte con castagno/quercia. Cappello aranciato con margine striato, lamelle gialle ma leucosporeo, cioè spore bianche, gambo e anello giallo, volva bianca tenace che va sempre scartata. Quando è vecchio puzza di uova marce. Nell’appunto: può essere consumato anche crudo.",
+      testo: "Detto ovolo buono. Ottimo, vietato raccoglierlo allo stadio di ovolo chiuso, simbionte con castagno/quercia. Cappello aranciato con margine striato, lamelle gialle ma leucosporeo, cioè spore bianche, gambo e anello giallo, volva bianca tenace che va sempre scartata. Quando è vecchio puzza di uova marce. Può essere consumato anche crudo.",
       comuni: ["ovolo", "ovolo buono"],
       cerca: "amanita caesarea cesarea ovolo",
     },
@@ -480,10 +469,10 @@ window.DANILO = {
       testo: "Commestibile. Comunemente detto chiodino. Non si coltiva, nasce a ceppi sulle latifoglie (fungo cespitoso). Carne bianca con anello giallastro molto evidente sul gambo. Cappello con squamette, dal colore estremamente variabile, convesso poi appianato, con umbone. Odore fungino (in realtà fetido nauseabondo) che perde dopo la cottura. Si mangia solo il cappello, il gambo si butta. Quando è freddo non va raccolto perché ha una crio-tossina che rimane anche dopo cottura. Per questo motivo non va neanche messo in frigo. Evitare di mangiarlo al ristorante. Unico fungo che va pre-bollito per 5 minuti poi trifolato per 15. Si può commercializzare.",
       comuni: ["chiodino"],
       cerca: "armillaria mellea chiodino",
-      confronti: [{ appunto: "Odore fungino (in realtà fetido nauseabondo).", scheda: "Odore nauseoso (fungino ? sui quiz). La scheda ufficiale riporta anche: non va conservato crudo in frigorifero, non va raccolto nel periodo delle gelate, va prebollito eliminando l’acqua." }],
+      chiarimenti: ["Nella scheda ufficiale l’odore è nauseoso."],
     },
     s42: {
-      testo: "Commestibile. Tipicamente a coppa, a orecchio, gelatinoso, di poco pregio. Nell’appunto compare anche come Auricularia e come Auricularia giudae, commestibile di scarsissimo pregio.",
+      testo: "Commestibile. Tipicamente a coppa, a orecchio, gelatinoso, di poco pregio. Compare anche come Auricularia e come Auricularia giudae, commestibile di scarsissimo pregio.",
       comuni: ["orecchio di giuda"],
       cerca: "auricularia auricola judae giudae orecchio",
     },
@@ -513,7 +502,7 @@ window.DANILO = {
       cerca: "boletus regius butyriboletus boleto regio",
     },
     s48: {
-      testo: "Detta anche Tricholoma georgii. Nomi comuni: spignolo, spugnolo, spinarolo. Sapore intensissimo, farinaceo. Nell’appunto: si mangia crudo. Nasce sui prati a primavera, forma disegni geometrici sui prati (cerchi delle streghe, spignolare), spesso nasce sotto le piante spinose e per raccoglierli ci si punge. Talvolta si trova anche d’autunno. Cappello dapprima convesso poi appianato, fungo molto carnoso, gambo cilindrico, fibroso, cappello beige/marroncino ma anche giallo intenso. Fungo molto ricercato. Nell’appunto: si mangia crudo tagliato con affetta-tartufi; se si cuoce è meno buono, da usare come il tartufo. Cresce in gruppi numerosi, si può confondere con la Melanoleuca, che puzza di sapone.",
+      testo: "Detta anche Tricholoma georgii. Nomi comuni: spignolo, spugnolo, spinarolo. Sapore intensissimo, farinaceo. Si mangia crudo. Nasce sui prati a primavera, forma disegni geometrici sui prati (cerchi delle streghe, spignolare), spesso nasce sotto le piante spinose e per raccoglierli ci si punge. Talvolta si trova anche d’autunno. Cappello dapprima convesso poi appianato, fungo molto carnoso, gambo cilindrico, fibroso, cappello beige/marroncino ma anche giallo intenso. Fungo molto ricercato. Si mangia crudo tagliato con affetta-tartufi; se si cuoce è meno buono, da usare come il tartufo. Cresce in gruppi numerosi, si può confondere con la Melanoleuca, che puzza di sapone.",
       comuni: ["spignolo", "spugnolo", "spinarolo"],
       cerca: "calocybe gambosa spignolo spugnolo spinarolo prugnolo",
     },
@@ -550,19 +539,19 @@ window.DANILO = {
       testo: "Detto carpinella, steccherino bianco o pelosello, cappello vellutato bianco così come il gambo, buono.",
       comuni: ["carpinella", "steccherino bianco", "pelosello"],
       cerca: "hydnum albidum carpinella steccherino pelosello",
-      confronti: [{ appunto: "Saprofita.", scheda: "Idnacea, simbionte di latifoglie e conifere." }],
+      chiarimenti: ["Nella scheda ufficiale è un simbionte di latifoglie e conifere."],
     },
     s56: {
       testo: "Colorazione giallastra, detto steccherino dorato, ottimo, carne bianca, leggermente amaro.",
       comuni: ["steccherino dorato"],
       cerca: "hydnum repandum steccherino dorato",
-      confronti: [{ appunto: "Saprofita.", scheda: "Idnacea, simbionte di latifoglie e conifere." }],
+      chiarimenti: ["Nella scheda ufficiale è un simbionte di latifoglie e conifere."],
     },
     s57: {
       testo: "Cappello aranciato, più piccolo degli altri due, ottimo.",
       comuni: ["steccherino"],
       cerca: "hydnum rufescens steccherino",
-      confronti: [{ appunto: "Saprofita.", scheda: "Idnacea, simbionte di latifoglie e conifere." }],
+      chiarimenti: ["Nella scheda ufficiale è un simbionte di latifoglie e conifere."],
     },
     s58: {
       testo: "Tutto bianco, lamelle spesse e spaziate che, se sollecitate, odorano di latte bollito. Diventano anche molto grandi, odore gradevole, detto galletto bianco, ottimo.",
@@ -575,7 +564,7 @@ window.DANILO = {
       cerca: "hygrophorus russula lirgio lercio lirgiu russula",
     },
     s60: {
-      testo: "Detta anche Clitocybe geotropa. Nome comune nell’appunto: spignolo d’inverno. Ottimo, odore di mandorle amare molto forte, si trova sui prati ma anche nel bosco, fungo grande, aspetto slanciato, cappello più piccolo del gambo, con umbone ottuso, da novembre a gennaio.",
+      testo: "Detta anche Clitocybe geotropa. Nome comune: spignolo d’inverno. Ottimo, odore di mandorle amare molto forte, si trova sui prati ma anche nel bosco, fungo grande, aspetto slanciato, cappello più piccolo del gambo, con umbone ottuso, da novembre a gennaio.",
       comuni: ["spignolo d'inverno", "imbutone"],
       cerca: "infundibulicybe geotropa clitocybe spignolo inverno imbutone",
     },
@@ -590,21 +579,21 @@ window.DANILO = {
       cerca: "lactarius sanguifluus sanguinello lattice rosso",
     },
     s63: {
-      testo: "Cappello giallastro, vira al rossastro/grigiastro. Nell’appunto è sotto Leccinellum.",
+      testo: "Cappello giallastro, vira al rossastro/grigiastro.",
       comuni: ["porcinello"],
       cerca: "leccinellum crocipodium porcinello",
     },
     s64: {
-      testo: "Nell’appunto è scritto Leccinellum aurantiacum. Gambo molto carnoso, cappello più piccolo del gambo, aranciato.",
+      testo: "Gambo molto carnoso, cappello più piccolo del gambo, aranciato.",
       comuni: ["porcinello rosso"],
       cerca: "leccinum aurantiacum leccinellum porcinello",
-      confronti: [{ appunto: "Leccinellum aurantiacum.", scheda: "Nella scheda ufficiale il nome è Leccinum aurantiacum." }],
+      chiarimenti: ["Nella scheda ufficiale il nome è Leccinum aurantiacum."],
     },
     s65: {
-      testo: "Simile a un porcino, simbionte del pioppo. Nell’appunto il nome è scritto Diurisculum.",
+      testo: "Simile a un porcino, simbionte del pioppo.",
       comuni: ["porcinello"],
       cerca: "leccinum durisculum duriusculum diurisculum porcinello pioppo",
-      confronti: [{ appunto: "Nome scritto Diurisculum; simile a un porcino.", scheda: "Nella scheda ufficiale il nome è Leccinum durisculum. Gambo con squamette nerastre in rilievo." }],
+      chiarimenti: ["Nella scheda ufficiale il nome è Leccinum durisculum, con squamette nerastre sul gambo."],
     },
     s66: {
       testo: "Come si tocca, le squamette diventano nere, cappello aranciato.",
@@ -621,21 +610,21 @@ window.DANILO = {
       cerca: "macrolepiota procera mazza tamburo ombrellone parasole",
     },
     s69: {
-      testo: "Detta gambesecca. Nasce sui prati, nei cerchi delle streghe: dove cresce non ci sono altri funghi. Cappello nocciola, color crosta di pane, lamelle molto spaziate intervallate da lamellule, gambo elastico che si butta. Nell’appunto: odore gradevole (sui quiz; in realtà di mandorle amare/anice). Reviviscente: se è quasi secco, quando prende acqua rinviene. Molto piccolo, umbone sul cappello, non ha carne.",
+      testo: "Detta gambesecca. Nasce sui prati, nei cerchi delle streghe: dove cresce non ci sono altri funghi. Cappello nocciola, color crosta di pane, lamelle molto spaziate intervallate da lamellule, gambo elastico che si butta. Odore gradevole (sui quiz; in realtà di mandorle amare/anice). Reviviscente: se è quasi secco, quando prende acqua rinviene. Molto piccolo, umbone sul cappello, non ha carne.",
       comuni: ["gambesecca", "gambasecca"],
       cerca: "marasmius oreades gambesecca gambasecca",
-      confronti: [{ appunto: "Odore gradevole (sui quiz; in realtà di mandorle amare/anice).", scheda: "Odore forte di mandorle amare." }],
+      chiarimenti: ["Nella scheda ufficiale l’odore è di mandorle amare."],
     },
     s70: {
-      testo: "Colore grigiastro, si può anche coltivare. Nell’appunto è detta saprofita.",
+      testo: "Colore grigiastro, si può anche coltivare. Saprofita.",
       comuni: ["spugnola"],
       cerca: "morchella conica spugnola",
     },
     s71: {
-      testo: "Colore giallognolo, non è coltivabile. Nell’appunto è detta simbionte.",
+      testo: "Colore giallognolo, non è coltivabile. Simbionte.",
       comuni: ["spugnola"],
       cerca: "morchella esculenta spugnola",
-      confronti: [{ appunto: "Simbionte.", scheda: "Saprofita, ascomicete a forma alveolata, detta spugnola." }],
+      chiarimenti: ["Nella scheda ufficiale è un saprofita."],
     },
     s72: {
       testo: "Su ceppaia di faggio, castagno, il gambo si scarta, crescita cespitosa, eccellente in tantissimi modi, può essere grigio ma anche bianco.",
@@ -664,7 +653,7 @@ window.DANILO = {
       cerca: "russula vesca nocciola denti",
     },
     s78: {
-      testo: "Cappello verde opaco, con rotture e areolature (piccole chiazzette) sulla cuticola, come fosse una rete. Eccellente. Nell’appunto: anche da cruda.",
+      testo: "Cappello verde opaco, con rotture e areolature (piccole chiazzette) sulla cuticola, come fosse una rete. Eccellente. Anche da cruda.",
       cerca: "russula virescens verde",
     },
     s79: {
@@ -700,7 +689,7 @@ window.DANILO = {
       allegato: "",
       etichetta: "Fuori dalle 83 specie d’esame",
       testo:
-        "Detto boleto del fiele, famiglia delle Boletacee, genere Tylopilus, molto amaro. Spugna che vira col tempo dal bianco iniziale al rosa/rossiccio, comune in Trentino e Toscana, non commestibile. Nell’appunto è il sosia dei porcini. Non ci sono le fotografie ufficiali del corso.",
+        "Detto boleto del fiele, famiglia delle Boletacee, genere Tylopilus, molto amaro. Spugna che vira col tempo dal bianco iniziale al rosa/rossiccio, comune in Trentino e Toscana, non commestibile. È il sosia dei porcini. Non ci sono le fotografie ufficiali del corso.",
       comuni: ["boleto del fiele"],
       cerca: "tylopilus felleus boleto fiele porcino amaro",
     },

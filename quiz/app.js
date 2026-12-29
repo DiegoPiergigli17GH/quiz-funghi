@@ -1534,7 +1534,7 @@
   }
 
   function notaDi(id) {
-    return (DANILO.note && DANILO.note[id]) || { testo: "", comuni: [], cerca: "", confronti: [] };
+    return (DANILO.note && DANILO.note[id]) || { testo: "", comuni: [], cerca: "", chiarimenti: [] };
   }
 
   function gruppoDiSpecie(id) {
@@ -1690,7 +1690,7 @@
           '<div class="modes studio-list">' +
           '<button class="mode" type="button" id="studio-velenosi"><strong>Prima i 12 velenosi</strong><p class="mode-copy">Allegato 2a. Sono le specie da riconoscere per prime.</p></button>' +
           '<button class="mode" type="button" id="studio-somiglianze"><strong>Poi le somiglianze</strong><p class="mode-copy">Chiodino, porcino, ovolo, mazza di tamburo, moretta, finferlo, spugnola.</p></button>' +
-          '<button class="mode" type="button" id="studio-glossario"><strong>Parole degli appunti</strong><p class="mode-copy">Volva, anello, lamelle, pori, reticolo e le altre parole del corso.</p></button>' +
+          '<button class="mode" type="button" id="studio-glossario"><strong>Parole del corso</strong><p class="mode-copy">Volva, anello, lamelle, pori, reticolo e le altre parole da conoscere.</p></button>' +
           "</div>" +
           "<h2>Somiglianze</h2>" +
           '<div class="modes studio-list">' +
@@ -1810,7 +1810,7 @@
     studioVista = { tipo: "glossario" };
     app.innerHTML =
       '<section class="sheet">' +
-      studioTop("Studia con Danilo", "Parole degli appunti") +
+      studioTop("Studia con Danilo", "Parole del corso") +
       '<ul class="traits">' +
       (DANILO.glossario || [])
         .map((item) => "<li><b>" + esc(item.term) + ".</b> " + esc(item.def) + "</li>")
@@ -1955,21 +1955,9 @@
       (species.traits || []).map((trait) => "<li>" + esc(trait) + "</li>").join("") +
       "</ul>" +
       "<h2>Appunto di Danilo</h2>" +
-      "<p>" +
-      esc(nota.testo || "Per questa specie l’appunto non ha una riga propria.") +
-      "</p>" +
-      ((nota.confronti || []).length
-        ? "<h2>Appunto e scheda</h2>" +
-          (nota.confronti || [])
-            .map(
-              (item) =>
-                '<div class="conflitto"><p><b>Appunto.</b> ' +
-                esc(item.appunto) +
-                "</p><p><b>Scheda ufficiale.</b> " +
-                esc(item.scheda) +
-                "</p></div>"
-            )
-            .join("")
+      (nota.testo ? "<p>" + esc(nota.testo) + "</p>" : "") +
+      ((nota.chiarimenti || []).length
+        ? (nota.chiarimenti || []).map((line) => '<p class="chiaro">' + esc(line) + "</p>").join("")
         : "") +
       (confrontiDellaSpecie(id).length
         ? "<h2>Somiglianze</h2><div class=\"modes studio-list\">" +
