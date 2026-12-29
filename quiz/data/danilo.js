@@ -1,4 +1,4 @@
-window.DANIELE = {
+window.DANILO = {
   intro:
     "Appunti del corso micologico novembre/dicembre 2026. Servono a studiare. Per l’esame restano le fotografie e le schede ufficiali. L’etichetta velenoso, tossico o commestibile viene dall’allegato.",
   glossario: [

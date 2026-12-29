@@ -4,7 +4,7 @@
 
   const DOMANDE = window.DOMANDE || [];
   const AMBIGUE = window.AMBIGUE || [];
-  const DANIELE = window.DANIELE || { intro: "", glossario: [], gruppi: [], note: {}, extra: [], confronti: [], percorso: [] };
+  const DANILO = window.DANILO || { intro: "", glossario: [], gruppi: [], note: {}, extra: [], confronti: [], percorso: [] };
   const GRUPPI = [
     { id: "A", short: "Biologia", name: "Gruppo A, biologia ed ecologia" },
     { id: "B", short: "Morfologia", name: "Gruppo B, morfologia e specie fungine" },
@@ -557,7 +557,7 @@
       (domandeDeboli().length ? reviewButton("ripassa-teoria", "Ripassa le domande che sbagli più spesso") : "") +
       "</section>" +
       '<section class="sheet home-card" data-card="studio">' +
-      "<h2>Studia con Daniele</h2>" +
+      "<h2>Studia con Danilo</h2>" +
       '<p class="card-lead">Appunti del corso, genere per genere, con le fotografie e le schede ufficiali.</p>' +
       '<div class="starts studio-start">' +
       goButton('id="open-studio"', "Apri", "gli appunti", true, true) +
@@ -1522,23 +1522,23 @@
   }
 
   function extraPerId(id) {
-    return (DANIELE.extra || []).find((item) => item.id === id) || null;
+    return (DANILO.extra || []).find((item) => item.id === id) || null;
   }
 
   function gruppoPerId(id) {
-    return (DANIELE.gruppi || []).find((item) => item.id === id) || null;
+    return (DANILO.gruppi || []).find((item) => item.id === id) || null;
   }
 
   function confrontoPerId(id) {
-    return (DANIELE.confronti || []).find((item) => item.id === id) || null;
+    return (DANILO.confronti || []).find((item) => item.id === id) || null;
   }
 
   function notaDi(id) {
-    return (DANIELE.note && DANIELE.note[id]) || { testo: "", comuni: [], cerca: "", confronti: [] };
+    return (DANILO.note && DANILO.note[id]) || { testo: "", comuni: [], cerca: "", confronti: [] };
   }
 
   function gruppoDiSpecie(id) {
-    return (DANIELE.gruppi || []).find((item) => (item.ids || []).indexOf(id) >= 0) || null;
+    return (DANILO.gruppi || []).find((item) => (item.ids || []).indexOf(id) >= 0) || null;
   }
 
   function etichettaEsame(species) {
@@ -1578,13 +1578,13 @@
   function extraStudioVisibili() {
     const query = testoCerca(studioCerca).trim();
     if (!query) return [];
-    return (DANIELE.extra || []).filter((item) => extraCorrisponde(item, query));
+    return (DANILO.extra || []).filter((item) => extraCorrisponde(item, query));
   }
 
   function gruppiStudioVisibili() {
     const visibili = specieStudioVisibili();
     const ids = visibili.map((item) => item.id);
-    return (DANIELE.gruppi || []).filter((gruppo) => (gruppo.ids || []).some((id) => ids.indexOf(id) >= 0));
+    return (DANILO.gruppi || []).filter((gruppo) => (gruppo.ids || []).some((id) => ids.indexOf(id) >= 0));
   }
 
   function studioTop(kicker, title) {
@@ -1647,9 +1647,9 @@
     const gruppi = gruppiStudioVisibili();
     app.innerHTML =
       '<section class="sheet">' +
-      studioTop("Studia con Daniele", "Appunti del corso") +
+      studioTop("Studia con Danilo", "Appunti del corso") +
       '<p class="lead">' +
-      esc(DANIELE.intro) +
+      esc(DANILO.intro) +
       "</p>" +
       '<div class="fam-search">' +
       '<input id="studio-cerca" type="search" autocomplete="off" placeholder="Cerca una specie, per esempio chiodino" value="' +
@@ -1694,7 +1694,7 @@
           "</div>" +
           "<h2>Somiglianze</h2>" +
           '<div class="modes studio-list">' +
-          (DANIELE.confronti || [])
+          (DANILO.confronti || [])
             .map(
               (item) =>
                 '<button class="mode" type="button" data-studio-confronto="' +
@@ -1761,7 +1761,7 @@
 
   function renderStudioVelenosi() {
     studioVista = { tipo: "velenosi" };
-    const ids = ((DANIELE.percorso || []).find((item) => item.id === "velenosi") || {}).ids || [];
+    const ids = ((DANILO.percorso || []).find((item) => item.id === "velenosi") || {}).ids || [];
     app.innerHTML =
       '<section class="sheet">' +
       studioTop("Per chi comincia", "I 12 velenosi") +
@@ -1780,7 +1780,7 @@
 
   function renderStudioSomiglianze() {
     studioVista = { tipo: "somiglianze" };
-    const ids = ((DANIELE.percorso || []).find((item) => item.id === "somiglianze") || {}).confronti || [];
+    const ids = ((DANILO.percorso || []).find((item) => item.id === "somiglianze") || {}).confronti || [];
     app.innerHTML =
       '<section class="sheet">' +
       studioTop("Per chi comincia", "Le somiglianze") +
@@ -1810,9 +1810,9 @@
     studioVista = { tipo: "glossario" };
     app.innerHTML =
       '<section class="sheet">' +
-      studioTop("Studia con Daniele", "Parole degli appunti") +
+      studioTop("Studia con Danilo", "Parole degli appunti") +
       '<ul class="traits">' +
-      (DANIELE.glossario || [])
+      (DANILO.glossario || [])
         .map((item) => "<li><b>" + esc(item.term) + ".</b> " + esc(item.def) + "</li>")
         .join("") +
       "</ul></section>";
@@ -1926,7 +1926,7 @@
   }
 
   function confrontiDellaSpecie(id) {
-    return (DANIELE.confronti || []).filter((item) => (item.ids || []).indexOf(id) >= 0);
+    return (DANILO.confronti || []).filter((item) => (item.ids || []).indexOf(id) >= 0);
   }
 
   function renderStudioSpecie(id) {
@@ -1954,7 +1954,7 @@
       '<ul class="traits">' +
       (species.traits || []).map((trait) => "<li>" + esc(trait) + "</li>").join("") +
       "</ul>" +
-      "<h2>Appunto di Daniele</h2>" +
+      "<h2>Appunto di Danilo</h2>" +
       "<p>" +
       esc(nota.testo || "Per questa specie l’appunto non ha una riga propria.") +
       "</p>" +
